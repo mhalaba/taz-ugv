@@ -1,0 +1,15 @@
+partdown 3
+part "Contactor box" {
+  material "6061-T6"
+  color "#b9bfbc"
+  mass 2.8 kg
+  bought
+  designation "Aluminium box IP68 190 x 110 x 90 mm for two 48 V contactors and a precharge resistor"
+  // rough: outline of an enclosure with two contactors in series.
+  sketch p on yz(-340 mm) { b = rect(190 mm, 110 mm, center: [-51 mm, 490 mm], corner: 10 mm) }
+  case = extrude(p, 82 mm, down: true)
+  sketch l on yz(-422 mm) { b = rect(190 mm, 110 mm, center: [-51 mm, 490 mm], corner: 10 mm) }
+  lid = extrude(l, 8 mm, down: true)
+  edge = chamfer(edges(lid.end), 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

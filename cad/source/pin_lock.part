@@ -1,0 +1,12 @@
+partdown 3
+part "Pin retaining washer" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#9aa1a3"
+  made by laser then coat
+  or made by turn
+  // A second lock: the pin stays in even if the collar slips.
+  sketch p on xy { c = circle(d: 58 mm) - circle(d: 13 mm) }
+  disc = extrude(p, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt = place(origin: [0, 0, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

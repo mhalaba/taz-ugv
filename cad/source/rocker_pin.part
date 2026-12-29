@@ -1,0 +1,14 @@
+partdown 3
+part "Rocker pin" {
+  material "Steel 42CrMo4" (density: 7850 kg/m3)
+  color "#d5d9d8"
+  made by turn
+  sketch p on xz(-158 mm) { c = circle(d: 35 mm) }
+  rod = extrude(p, 300 mm)
+  sketch h on xz(142 mm) { c = circle(d: 56 mm) }
+  head = extrude(h, 8 mm)
+  end = chamfer(edges(rod.start), 2 mm)
+  lock_thread = hole(rod.start, at: [0, 0], thread: "M12", depth: 30 mm)
+  frame tail = place(origin: [0, 158 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame mid = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Countersunk screw M6x16" {
+  material "304 stainless"
+  color "#d5d9d8"
+  bought
+  designation "ISO 10642 M6 x 16 A2"
+  sketch s on xz { head = polygon([[0, 0], [6 mm, 0], [3 mm, -3 mm], [3 mm, -16 mm], [0, -16 mm]]) }
+  body = revolve(s, axis: y)
+  sketch hex on xy { h = ngon(6, across: 4 mm) }
+  socket = cut(hex, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

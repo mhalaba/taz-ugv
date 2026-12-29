@@ -1,0 +1,13 @@
+partdown 3
+part "Sensor bracket below the bumper" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#454c4f"
+  made by laser then bend then coat
+  or made by waterjet then bend then coat
+  // Hangs from the bumper bar, so the sensor looks out under the foam.
+  sketch side on yz(-50 mm) { p = polygon([[-994 mm, 411 mm], [-994 mm, 415 mm], [-950 mm, 415 mm], [-950 mm, 324 mm], [-954 mm, 324 mm], [-954 mm, 411 mm]]) }
+  angle = extrude(side, 100 mm)
+  bar_holes = hole(angle.near([0, -970 mm, 411 mm]), at: [[-30 mm, 975 mm], [30 mm, 975 mm]], d: 6.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor = place(origin: [0, -954 mm, 354 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

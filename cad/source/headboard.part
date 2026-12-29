@@ -1,0 +1,10 @@
+partdown 3
+part "Headboard" {
+  material "Aluminium 5754" (density: 2670 kg/m3)
+  color "#c9c4b3"
+  made by laser then coat
+  or made by waterjet then coat
+  sketch plan on xz(815 mm) { p = rect(596 mm, 284 mm, center: [0, 674 mm], corner: 8 mm) }
+  board = extrude(plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

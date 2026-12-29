@@ -1,0 +1,21 @@
+partdown 3
+part "Motor stator with brake" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#9aa1a3"
+  mass 7 kg
+  bought
+  designation "In-wheel motor axle with 48 V spring brake min 500 Nm and speed sensor, flange 4x M12, cable through the flange centre, IP68"
+  // rough: outline of a bought hub motor's axle; real ones differ.
+  sketch flange_plan on yz { plate = rect(140 mm, 140 mm, corner: 12 mm) - repeat(circle(d: 13 mm), at: grid(center: [0, 0], count: [2, 2], step: [104 mm, 104 mm])) }
+  flange_plate = extrude(flange_plan, 10 mm)
+  sketch brake_plan on yz(10 mm) { drum = circle(d: 120 mm) }
+  brake = extrude(brake_plan, 46 mm)
+  soft = fillet(edges(brake.end), 6 mm)
+  sketch shaft_plan on yz(56 mm) { shaft = circle(d: 45 mm) }
+  shaft = extrude(shaft_plan, 184 mm)
+  sketch lead on yz(60 mm) { c = circle(d: 26 mm) }
+  lead_hole = cut(lead, depth: 61 mm)
+  frame mount = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame bolt_seats = spin(place(origin: [10 mm, 52 mm, 52 mm], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
+  frame nut_seats = spin(place(origin: [-16 mm, 52 mm, 52 mm], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: x)
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Main fuse" {
+  material "Ceramic" (density: 2400 kg/m3)
+  color "#eef0ee"
+  mass 350 g
+  bought
+  designation "Class T fuse for LiFePO4, current set by the electrician, min 60 V DC, breaking capacity min 20 kA, with holder max 120 x 34 x 60 mm"
+  // rough: the largest fuse and base that fit behind the battery.
+  sketch b on xy(368 mm) { r = rect(120 mm, 34 mm, center: [130 mm, 140 mm], corner: 3 mm) }
+  base = extrude(b, 14 mm)
+  sketch f on yz(100 mm) { c = circle(d: 32 mm, center: [140 mm, 396 mm]) }
+  body = extrude(f, 60 mm)
+  color base.sides "#3a3d3e"
+  color base.top "#3a3d3e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

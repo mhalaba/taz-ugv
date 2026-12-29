@@ -1,0 +1,170 @@
+partdown 3
+part "Welded chassis" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#66716a"
+  made by saw then weld then coat
+  or made by laser then weld then coat, material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  param wall = 3 mm in 2.5..5 mm "Tube wall thickness"
+  param side_h = 240 mm in 160..320 mm "Side board height above the frame"
+  param pin_d = 35 mm in 30..40 mm "Rocker pin diameter"
+  let zf = 460 mm
+  let zt = zf + 60 mm
+  let member_y = [-820 mm, -688 mm, -550 mm, -412 mm, -315 mm, -70 mm, 175 mm, 420 mm, 490 mm, 610 mm, 820 mm]
+  // Two main rails carry everything lengthwise.
+  sketch rails_plan on xz(-840 mm) {
+    tube = rect(40 mm, 60 mm) - rect(40 mm - 2 * wall, 60 mm - 2 * wall)
+    pair = repeat(tube, at: [[-320 mm, zf + 30 mm], [320 mm, zf + 30 mm]])
+  }
+  rails = extrude(rails_plan, 1680 mm)
+  // Cross members hold the deck, the axles and the belly cradle.
+  sketch members_plan on yz(-300 mm) {
+    tube = rect(40 mm, 60 mm) - rect(40 mm - 2 * wall, 60 mm - 2 * wall)
+    row = repeat(tube, at: [[member_y[0], zf + 30 mm], [member_y[1], zf + 30 mm], [member_y[2], zf + 30 mm], [member_y[3], zf + 30 mm], [member_y[4], zf + 30 mm], [member_y[5], zf + 30 mm], [member_y[6], zf + 30 mm], [member_y[7], zf + 30 mm], [member_y[8], zf + 30 mm], [member_y[9], zf + 30 mm], [member_y[10], zf + 30 mm]])
+  }
+  members = extrude(members_plan, 600 mm)
+  // Diagonal braces stop the frame from racking when it's towed at an angle.
+  let bay_a = formula(is: rect(600 mm, 205 mm, center: [0, -192.5 mm]))
+  let bay_b = formula(is: rect(600 mm, 205 mm, center: [0, 52.5 mm]))
+  let bay_c = formula(is: rect(600 mm, 205 mm, center: [0, 297.5 mm]))
+  let line_a = [[-360 mm, -315.5 mm], [360 mm, -69.5 mm]]
+  let line_b = [[360 mm, -70.5 mm], [-360 mm, 175.5 mm]]
+  let line_c = [[-360 mm, 174.5 mm], [360 mm, 420.5 mm]]
+  sketch brace_plan on xy(zf + 20 mm) {
+    a = stroke(line_a, width: 40 mm) & bay_a()
+    b = stroke(line_b, width: 40 mm) & bay_b()
+    c = stroke(line_c, width: 40 mm) & bay_c()
+  }
+  braces = extrude(brace_plan, 40 mm)
+  sketch brace_core on xy(zf + 57 mm) {
+    a = stroke(line_a, width: 34 mm) & bay_a()
+    b = stroke(line_b, width: 34 mm) & bay_b()
+    c = stroke(line_c, width: 34 mm) & bay_c()
+  }
+  brace_hollow = cut(brace_core, depth: 34 mm)
+  // Bumpers take a wall at either end before any equipment does.
+  sketch bumper_plan on yz(-370 mm) {
+    tube = rect(40 mm, 80 mm) - rect(32 mm, 72 mm)
+    pair = repeat(tube, at: [[-860 mm, zf + 30 mm], [860 mm, zf + 30 mm]])
+  }
+  bumpers = extrude(bumper_plan, 740 mm)
+  // Closed bumper ends keep mud out.
+  sketch cap_plan on yz(-374 mm) { a = rect(40 mm, 80 mm, center: [-860 mm, zf + 30 mm])
+    b = rect(40 mm, 80 mm, center: [860 mm, zf + 30 mm]) }
+  caps_left = extrude(cap_plan, 4 mm)
+  sketch cap_plan_r on yz(370 mm) { a = rect(40 mm, 80 mm, center: [-860 mm, zf + 30 mm])
+    b = rect(40 mm, 80 mm, center: [860 mm, zf + 30 mm]) }
+  caps_right = extrude(cap_plan_r, 4 mm)
+  // Tow eyes pass right through the bumper, so the weld is not peeled.
+  sketch tow_plan on xy(zf + 22 mm) {
+    eye = polygon([[-70 mm, -838 mm], [70 mm, -838 mm], [70 mm, -885 mm], [38 mm, -935 mm], [-38 mm, -935 mm], [-70 mm, -885 mm]], corner: 6 mm) - circle(d: 28 mm, center: [0, -908 mm])
+    both = eye + mirror(eye, across: x)
+  }
+  tow_eyes = extrude(tow_plan, 16 mm)
+  // Short spines stiffen the frame where the rocking axle hangs.
+  sketch spine_plan on xz(570 mm) {
+    tube = rect(40 mm, 60 mm) - rect(40 mm - 2 * wall, 60 mm - 2 * wall)
+    pair = repeat(tube, at: [[-110 mm, zf + 30 mm], [110 mm, zf + 30 mm]])
+  }
+  spine_front = extrude(spine_plan, 98 mm)
+  sketch spine_plan_b on xz(432 mm) {
+    tube = rect(40 mm, 60 mm) - rect(40 mm - 2 * wall, 60 mm - 2 * wall)
+    pair = repeat(tube, at: [[-110 mm, zf + 30 mm], [110 mm, zf + 30 mm]])
+  }
+  spine_back = extrude(spine_plan_b, 98 mm)
+  // Two hanger plates, 268 apart, carry the rocker pin.
+  let hang = [[-160 mm, zf], [-160 mm, zf - 22 mm], [-46 mm, 284 mm], [46 mm, 284 mm], [160 mm, zf - 22 mm], [160 mm, zf]]
+  sketch hanger_plan on xz(684 mm) { plate = polygon(hang, corner: [0, 6 mm, 24 mm, 24 mm, 6 mm, 0]) }
+  hanger_front = extrude(hanger_plan, 8 mm)
+  sketch hanger_plan_b on xz(408 mm) { plate = polygon(hang, corner: [0, 6 mm, 24 mm, 24 mm, 6 mm, 0]) }
+  hanger_back = extrude(hanger_plan_b, 8 mm)
+  // Gussets keep the hangers from folding when a wheel hits a kerb.
+  sketch gusset_plan on yz(107 mm) { a = polygon([[-684 mm, zf], [-604 mm, zf], [-684 mm, zf - 75 mm]])
+    b = polygon([[-416 mm, zf], [-496 mm, zf], [-416 mm, zf - 75 mm]]) }
+  gussets_right = extrude(gusset_plan, 6 mm)
+  sketch gusset_plan_l on yz(-113 mm) { a = polygon([[-684 mm, zf], [-604 mm, zf], [-684 mm, zf - 75 mm]])
+    b = polygon([[-416 mm, zf], [-496 mm, zf], [-416 mm, zf - 75 mm]]) }
+  gussets_left = extrude(gusset_plan_l, 6 mm)
+  sketch pin_plan on xz(700 mm) { bore = circle(d: pin_d + 0.3 mm, center: [0, 320 mm]) }
+  pin_bore = cut(pin_plan, depth: 300 mm)
+  // Front stubs hold the telescopic hoop and stop the cargo.
+  sketch stub_plan on xy(zt) {
+    tube = rect(40 mm, 40 mm) - rect(32 mm, 32 mm)
+    pair = repeat(tube, at: [[-320 mm, -800 mm], [320 mm, -800 mm]])
+  }
+  stubs = extrude(stub_plan, 300 mm)
+  sketch headboard_plan on yz(-300 mm) {
+    tube = rect(30 mm, 30 mm) - rect(24 mm, 24 mm)
+    pair = repeat(tube, at: [[-800 mm, 700 mm], [-800 mm, 803 mm]])
+  }
+  headboard_bars = extrude(headboard_plan, 600 mm)
+  // Side posts and top rails keep the cargo off the wheels.
+  sketch post_plan on xy(zt) {
+    tube = rect(30 mm, 30 mm) - rect(30 mm - 2 * wall, 30 mm - 2 * wall)
+    row = repeat(tube, at: mirrored([[325 mm, -450 mm], [325 mm, -20 mm], [325 mm, 410 mm], [325 mm, 825 mm]], across: y))
+  }
+  posts = extrude(post_plan, side_h - 30 mm)
+  sketch top_rail_plan on xz(-840 mm) {
+    tube = rect(30 mm, 30 mm) - rect(30 mm - 2 * wall, 30 mm - 2 * wall)
+    pair = repeat(tube, at: [[-325 mm, zt + side_h - 15 mm], [325 mm, zt + side_h - 15 mm]])
+  }
+  top_rails = extrude(top_rail_plan, 1620 mm)
+  // Eight lashing tabs stand on the main rails, outside the boards.
+  let tab_at = [[-620 mm, zt + 24 mm], [-230 mm, zt + 24 mm], [200 mm, zt + 24 mm], [620 mm, zt + 24 mm]]
+  sketch tab_plan on yz(321 mm) { tabs = repeat(rect(60 mm, 48 mm) - circle(d: 24 mm, center: [0, 5 mm]), at: tab_at) }
+  tabs_right = extrude(tab_plan, 8 mm)
+  sketch tab_plan_l on yz(-329 mm) { tabs = repeat(rect(60 mm, 48 mm) - circle(d: 24 mm, center: [0, 5 mm]), at: tab_at) }
+  tabs_left = extrude(tab_plan_l, 8 mm)
+  // Hinge lugs for the tailgate.
+  sketch lug_plan on yz(-272 mm) { lug = polygon([[838 mm, 529 mm], [854 mm, 529 mm], [854 mm, 540 mm], [838 mm, 540 mm]]) + circle(d: 16 mm, center: [846 mm, 540 mm]) - circle(d: 8.2 mm, center: [846 mm, 540 mm]) }
+  lug_a = extrude(lug_plan, 30 mm)
+  sketch lug_plan_b on yz(242 mm) { lug = polygon([[838 mm, 529 mm], [854 mm, 529 mm], [854 mm, 540 mm], [838 mm, 540 mm]]) + circle(d: 16 mm, center: [846 mm, 540 mm]) - circle(d: 8.2 mm, center: [846 mm, 540 mm]) }
+  lug_b = extrude(lug_plan_b, 30 mm)
+  // Holes in the rear posts take the tailgate bolts.
+  sketch latch_plan on yz(316 mm) { h = circle(d: 13 mm, center: [820 mm, 700 mm]) }
+  latch_right = cut(latch_plan, depth: 8 mm)
+  sketch latch_plan_l on yz(-308 mm) { h = circle(d: 13 mm, center: [820 mm, 700 mm]) }
+  latch_left = cut(latch_plan_l, depth: 8 mm)
+  // Lock bolts of the hoop.
+  sketch lock_plan on xz(825 mm) { a = circle(d: 10.5 mm, center: [-320 mm, 780 mm])
+    b = circle(d: 10.5 mm, center: [320 mm, 780 mm]) }
+  lock_holes = cut(lock_plan, depth: 50 mm)
+  // Welded bushes with threads, so no bolt crushes a tube.
+  let axle_bolts = mirrored([[320 mm, 490 mm], [320 mm, 610 mm], [265 mm, 490 mm], [265 mm, 610 mm]], across: y)
+  let cradle_bolts = mirrored([[280 mm, -315 mm], [280 mm, 175 mm], [280 mm, 420 mm]], across: y)
+  let stop_bolts = mirrored([[265 mm, -550 mm]], across: y)
+  sketch bush_plan on xy(zf) { a = repeat(circle(d: 24 mm), at: axle_bolts)
+    b = repeat(circle(d: 24 mm), at: cradle_bolts)
+    c = repeat(circle(d: 24 mm), at: stop_bolts) }
+  bushes = extrude(bush_plan, 59 mm)
+  // Welded bushes in both bumpers take the sensing bumpers' bolts.
+  let bumper_bolts = mirrored([[122 mm, 468 mm], [218 mm, 468 mm], [122 mm, 512 mm], [218 mm, 512 mm]], across: y)
+  sketch bb_plan on xz(841 mm) { c = repeat(circle(d: 22 mm), at: bumper_bolts) }
+  bumper_bushes_front = extrude(bb_plan, 39 mm)
+  sketch bb_plan_b on xz(-880 mm) { c = repeat(circle(d: 22 mm), at: bumper_bolts) }
+  bumper_bushes_back = extrude(bb_plan_b, 39 mm)
+  sketch bh_plan on xz(880 mm) { c = repeat(circle(d: 8.5 mm), at: bumper_bolts) }
+  bumper_threads_front = cut(bh_plan, depth: 36 mm)
+  sketch bh_plan_b on xz(-844 mm) { c = repeat(circle(d: 8.5 mm), at: bumper_bolts) }
+  bumper_threads_back = cut(bh_plan_b, depth: 36 mm)
+  // Threaded bushes in the rails carry the arms of the side sensors.
+  let arm_bolts = [[62 mm, 476 mm], [138 mm, 476 mm], [62 mm, 504 mm], [138 mm, 504 mm]]
+  sketch ab_plan on yz(301 mm) { c = repeat(circle(d: 18 mm), at: arm_bolts) }
+  arm_bushes_right = extrude(ab_plan, 39 mm)
+  sketch ab_plan_l on yz(-340 mm) { c = repeat(circle(d: 18 mm), at: arm_bolts) }
+  arm_bushes_left = extrude(ab_plan_l, 39 mm)
+  sketch ah_plan on yz(340 mm) { c = repeat(circle(d: 6.8 mm), at: arm_bolts) }
+  arm_threads_right = cut(ah_plan, depth: 36 mm)
+  sketch ah_plan_l on yz(-304 mm) { c = repeat(circle(d: 6.8 mm), at: arm_bolts) }
+  arm_threads_left = cut(ah_plan_l, depth: 36 mm)
+  frame under = place(origin: [0, 0, zf], z: [0, 0, -1], x: [1, 0, 0])
+  axle_threads = hole(under, at: mirrored([[320 mm, -490 mm], [320 mm, -610 mm], [265 mm, -490 mm], [265 mm, -610 mm]], across: y), thread: "M12", depth: 45 mm)
+  cradle_threads = hole(under, at: mirrored([[280 mm, 315 mm], [280 mm, -175 mm], [280 mm, -420 mm]], across: y), thread: "M12", depth: 45 mm)
+  stop_threads = hole(under, at: mirrored([[265 mm, 550 mm]], across: y), thread: "M10", depth: 35 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, -550 mm, 320 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame cam_front = place(origin: [0, -817 mm, 752 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cam_rear = place(origin: [342 mm, 806.7 mm, 805.7 mm], z: [0, sin(15 deg), cos(15 deg)], x: [-1, 0, 0])
+  frame tail = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame gate_hinge = place(origin: [0, 846 mm, 540 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame mast = place(origin: [0, -800 mm, 820 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

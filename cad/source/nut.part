@@ -1,0 +1,11 @@
+partdown 3
+part "Lock nut" {
+  material "Steel 8" (density: 7850 kg/m3)
+  color "#d5d9d8"
+  bought
+  designation "ISO 7040 {d:mm}"
+  param d = 12 mm in 6..16 mm "Thread M"
+  sketch hp on xy { h = ngon(6, across: d * 1.5) - circle(d: d) }
+  body = extrude(hp, d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Mud tyre 30x10-14" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2b2d2e"
+  mass 14 kg
+  bought
+  designation "ATV/UTV tyre 30x10-14, mud tread, lugs min 35 mm"
+  sketch section on xz {
+    casing = polygon([[70 mm, 179 mm], [70 mm, 206 mm], [61 mm, 255 mm], [62 mm, 326 mm], [84 mm, 346 mm], [188 mm, 350 mm], [292 mm, 346 mm], [314 mm, 326 mm], [315 mm, 255 mm], [306 mm, 206 mm], [306 mm, 179 mm]], corner: [0, 8 mm, 40 mm, 12 mm, 10 mm, 0, 10 mm, 12 mm, 40 mm, 8 mm, 0])
+  }
+  casing = revolve(section, axis: x)
+  // Tall slanted lugs clean themselves in mud.
+  sketch lug_plan on xy(318 mm) { lug = polygon([[61 mm, -20 mm], [61 mm, 20 mm], [178 mm, 52 mm], [198 mm, 52 mm], [198 mm, 20 mm], [178 mm, 20 mm]], corner: 3 mm) }
+  lug = extrude(lug_plan, 60 mm)
+  lugs = spin(lug, count: 14, about: x)
+  let tilt = 180 deg / 14
+  frame tread_b = place(origin: [0, 318 mm * sin(tilt), 318 mm * cos(tilt)], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  sketch lug_plan_b on tread_b { lug = polygon([[315 mm, -20 mm], [315 mm, 20 mm], [198 mm, 52 mm], [178 mm, 52 mm], [178 mm, 20 mm], [198 mm, 20 mm]], corner: 3 mm) }
+  lug_b = extrude(lug_plan_b, 60 mm)
+  lugs_b = spin(lug_b, count: 14, about: x)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

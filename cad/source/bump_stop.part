@@ -1,0 +1,13 @@
+partdown 3
+part "Rubber bump stop" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2b2d2e"
+  bought
+  designation "Rubber bump stop 50 x 48 M10"
+  sketch p on xy(-48 mm) { c = circle(d: 50 mm) }
+  pad = extrude(p, 48 mm)
+  soft = chamfer(edges(pad.start), 5 mm)
+  sketch s on xy(0 mm) { c = circle(d: 10 mm) }
+  stud = extrude(s, 25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

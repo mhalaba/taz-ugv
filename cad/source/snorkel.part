@@ -1,0 +1,12 @@
+partdown 3
+part "Breather pipe" {
+  material "304 stainless"
+  color "#e2691e"
+  made by bend then weld
+  param side: count = -1 in -1..1 "Side: -1 battery, 1 controllers"
+  // Each box has its own pipe, so battery gas can't reach the controllers. The mouth points down.
+  pipe = tube(along: [[150 mm * side, -829 mm, 560 mm], [150 mm * side, -829 mm, 1020 mm], [150 mm * side, -890 mm, 1020 mm], [150 mm * side, -890 mm, 985 mm]], d: 22 mm, wall: 1.5 mm, bend: 28 mm)
+  sketch clip_plan on xz(817 mm) { c = repeat(rect(56 mm, 24 mm), at: [[150 mm * side, 700 mm], [150 mm * side, 803 mm]]) }
+  clips = extrude(clip_plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Rear lamp" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#a8261c"
+  mass 200 g
+  bought
+  designation "LED combination lamp 12-48 V, 90 x 40 mm"
+  param half: count = 0 in 0..1 "Side"
+  let cx = [320 mm, -320 mm][half]
+  sketch p on xz(-880 mm) { b = rect(92 mm, 44 mm, center: [cx, 490 mm], corner: 8 mm) }
+  body = extrude(p, 16 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

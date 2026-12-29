@@ -1,0 +1,12 @@
+partdown 3
+part "Star knob M8" {
+  material "PA12"
+  color "#e2691e"
+  bought
+  designation "Star knob M8 x 10"
+  sketch h on xy { c = circle(d: 26 mm) - spin(circle(d: 7 mm, center: [15 mm, 0]), count: 5) }
+  head = extrude(h, 9 mm)
+  sketch sp on xy { c = circle(d: 8 mm) }
+  shank = extrude(sp, 9 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

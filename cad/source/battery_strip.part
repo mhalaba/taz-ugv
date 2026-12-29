@@ -1,0 +1,12 @@
+partdown 3
+part "Clamping pad" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#3a3d3e"
+  made by cut
+  or made by waterjet
+  param top: count = 0 in 0..1 "Below the lid or above it"
+  // One pad holds the battery down, the other holds the box under the frame.
+  sketch plan on xy([440 mm, 450 mm][top]) { b = rect(320 mm, 38 mm, center: [0, -70 mm], corner: 3 mm) }
+  strip = extrude(plan, [6 mm, 10 mm][top])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

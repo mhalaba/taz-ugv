@@ -1,0 +1,13 @@
+partdown 3
+part "Battery box lid" {
+  material "Aluminium 5754" (density: 2670 kg/m3)
+  color "#a9afac"
+  made by laser
+  or made by waterjet
+  let rim_bolts = [[-237 mm, -300 mm], [-237 mm, -206 mm], [-237 mm, -111 mm], [-237 mm, -17 mm], [-237 mm, 78 mm], [-237 mm, 172 mm], [237 mm, -300 mm], [237 mm, -206 mm], [237 mm, -111 mm], [237 mm, -17 mm], [237 mm, 78 mm], [237 mm, 172 mm], [-142 mm, -300 mm], [-47 mm, -300 mm], [47 mm, -300 mm], [142 mm, -300 mm], [-142 mm, 172 mm], [-47 mm, 172 mm], [47 mm, 172 mm], [142 mm, 172 mm]]
+  sketch plan on xy(446 mm) { b = rect(494 mm, 492 mm, center: [0, -64 mm], corner: 10 mm) }
+  lid = extrude(plan, 4 mm)
+  holes = hole(lid.top, at: rim_bolts, d: 6.6 mm)
+  frame bolts = axis(holes, at: lid.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

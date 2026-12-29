@@ -1,0 +1,13 @@
+partdown 3
+part "Rear camera bracket" {
+  material "PETG"
+  color "#4d5a55"
+  made by print(walls: 4, infill: 40)
+  or made by machine, material "6061-T6"
+  // The sloped top tilts the camera 15 degrees down; two M5 screws hold it.
+  sketch side on yz(312 mm) { w = polygon([[806 mm, 760 mm], [842 mm, 760 mm], [842 mm, 767.3 mm], [806 mm, 776.9 mm]]) }
+  wedge = extrude(side, 56 mm)
+  screws = hole(wedge.bottom, at: [[320 mm, -824 mm], [332 mm, -824 mm]], d: 5.3 mm)
+  frame print_bed = place(wedge.bottom, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

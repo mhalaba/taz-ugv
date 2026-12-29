@@ -1,0 +1,22 @@
+partdown 3
+part "Belly cradle" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#454c4f"
+  made by saw then weld then coat
+  let floor_z = 284 mm
+  // Runners keep a rock's push off the battery box.
+  sketch runner_plan on xz(-474 mm) { r = repeat(rect(40 mm, 20 mm) - rect(34 mm, 14 mm), at: row(from: [-200 mm, floor_z + 10 mm], to: [200 mm, floor_z + 10 mm], count: 5)) }
+  runners = extrude(runner_plan, 829 mm)
+  sketch edge_plan on xz(-474 mm) { r = repeat(rect(30 mm, 20 mm) - rect(24 mm, 14 mm), at: [[-245 mm, floor_z + 10 mm], [245 mm, floor_z + 10 mm]]) }
+  edge_tubes = extrude(edge_plan, 829 mm)
+  // Six posts stand clear of the battery box's rim.
+  sketch post_plan on xy(floor_z + 20 mm) { p = repeat(rect(30 mm, 30 mm) - rect(24 mm, 24 mm), at: mirrored([[245 mm, -340 mm], [245 mm, 200 mm], [245 mm, 445 mm]], across: y)) }
+  posts = extrude(post_plan, 148 mm)
+  // Stops on all four sides keep both boxes from sliding.
+  sketch stop_plan on xy(floor_z + 20 mm) {
+    s = repeat(rect(466 mm, 4 mm), at: [[0, -293 mm], [0, 165 mm], [0, 263 mm], [0, 469 mm]])
+    side = repeat(rect(4 mm, 766 mm), at: [[-231 mm, 88 mm], [231 mm, 88 mm]])
+  }
+  stops = extrude(stop_plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

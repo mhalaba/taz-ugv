@@ -1,0 +1,16 @@
+partdown 3
+part "Cable gland M25" {
+  material "Nickel-plated brass" (density: 8400 kg/m3)
+  color "#c3c8c6"
+  mass 60 g
+  bought
+  designation "Cable gland M25 IP68 with nut"
+  sketch a on xy { h = ngon(6, across: 30 mm) }
+  hex = extrude(a, 7 mm)
+  sketch b on xy(7 mm) { c = circle(d: 26 mm) }
+  cap = extrude(b, 15 mm)
+  soft = fillet(edges(cap.end), 4 mm)
+  sketch c on xy { c = circle(d: 24 mm) }
+  neck = extrude(c, 3 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

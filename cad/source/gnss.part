@@ -1,0 +1,11 @@
+partdown 3
+part "GNSS antenna" {
+  material "Housing" (density: 900 kg/m3)
+  color "#eef0ee"
+  mass 300 g
+  bought
+  designation "Multi-band GNSS antenna L1/L2/L5, 5/8 inch thread"
+  sketch s on xz { p = path([0, 0], line([30 mm, 0]), line([38 mm, 6 mm]), line([38 mm, 14 mm]), arc([0, 28 mm], radius: 62 mm, way: ccw)) }
+  puck = revolve(s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

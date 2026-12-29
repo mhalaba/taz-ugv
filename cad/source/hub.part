@@ -1,0 +1,22 @@
+partdown 3
+part "Rim with 48 V motor" {
+  material "6061-T6"
+  color "#c3c8c6"
+  mass 20 kg
+  bought
+  designation "14 inch wheel with 48 V gear motor, min 650 Nm peak and 250 Nm continuous, IP68"
+  // rough: outline of a bought geared hub motor in a 14 inch rim.
+  sketch section on xz {
+    barrel = polygon([[62 mm, 178 mm], [62 mm, 190 mm], [57 mm, 190 mm], [57 mm, 168 mm], [319 mm, 168 mm], [319 mm, 190 mm], [314 mm, 190 mm], [314 mm, 178 mm]])
+    web = rect(16 mm, 56 mm, center: [200 mm, 145 mm])
+    motor = rect(140 mm, 97 mm, center: [145 mm, 71.5 mm], corner: 4 mm)
+    cap = polygon([[214 mm, 23 mm], [214 mm, 80 mm], [236 mm, 62 mm], [250 mm, 58 mm], [250 mm, 0], [242 mm, 0], [242 mm, 23 mm]])
+  }
+  body = revolve(section, axis: x)
+  // Openings shed mud and show the motor drum.
+  sketch window_plan on yz(210 mm) { w = spin(circle(d: 24 mm, center: [147 mm, 0]), count: 20) }
+  windows = cut(window_plan, depth: 20 mm)
+  sketch nuts_plan on yz(213 mm) { n = spin(turn(circle(d: 14 mm, center: [97 mm, 0]), 15 deg), count: 12) }
+  nuts = extrude(nuts_plan, 8 mm)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

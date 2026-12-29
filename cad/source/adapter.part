@@ -1,0 +1,29 @@
+partdown 3
+part "Starlink quick-change plate" {
+  material "Aluminium 5754" (density: 2670 kg/m3)
+  color "#a9afac"
+  made by laser then bend
+  or made by waterjet then bend
+  param terminal: count = 0 in 0..2 "Starlink: 0 Mini, 1 Standard, 2 Performance"
+  let size_x = [298.5 mm, 383 mm, 396 mm][terminal]
+  let size_y = [259 mm, 594 mm, 609 mm][terminal]
+  let size_z = [38.5 mm, 39.7 mm, 40 mm][terminal]
+  let back = [0 mm, 180 mm, 180 mm][terminal]
+  sketch plan on xy { p = rect(size_x + 54 mm, size_y + 12 mm, center: [0, back], corner: 10 mm) - repeat(slot(from: [-size_x / 5, 0], to: [size_x / 5, 0], width: 22 mm), at: [[0, back - size_y * 0.4], [0, back + size_y * 0.4]]) }
+  plate = extrude(plan, 3 mm)
+  holes = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [130 mm, 130 mm]), thread: "M8")
+  // Folded stops at front and back; four bolted clamps hold the terminal down.
+  sketch clip_plan_b on xy(2.5 mm) { c = repeat(rect(60 mm, 3 mm), at: [[0, back + size_y / 2 + 3 mm], [0, back - size_y / 2 - 3 mm]]) }
+  clips_b = extrude(clip_plan_b, 22 mm)
+  let cx = size_x / 2 + 15 mm
+  let cy = size_y * 0.3
+  clamp_threads = hole(plate.top, at: [[cx, back - cy], [cx, back + cy], [-cx, back - cy], [-cx, back + cy]], thread: "M6")
+  // The steel lanyard to the tilting head clips in here.
+  lanyard = hole(plate.top, at: [[-cx, back]], d: 9 mm)
+  frame clamp_0 = place(origin: [cx, back - cy, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_1 = place(origin: [cx, back + cy, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_2 = place(origin: [-cx, back - cy, 3 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame clamp_3 = place(origin: [-cx, back + cy, 3 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, back, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

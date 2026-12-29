@@ -1,0 +1,18 @@
+partdown 3
+part "Battery box relief valve" {
+  material "304 stainless"
+  color "#e2691e"
+  mass 120 g
+  bought
+  designation "Pressure relief valve for battery enclosures M40, IP68, opens at 10-20 kPa, with downward deflector"
+  sketch b on xy { c = circle(d: 54 mm) }
+  flange = extrude(b, 5 mm)
+  sketch n on xy { c = circle(d: 39.5 mm) }
+  neck = extrude(n, 4 mm, down: true)
+  // The hood turns the gas down, away from people.
+  sketch h on xy(5 mm) { c = circle(d: 54 mm) }
+  hood = extrude(h, 18 mm)
+  sketch m on xy(20 mm) { c = circle(d: 48 mm) + rect(48 mm, 40 mm, center: [0, -20 mm]) }
+  mouth = cut(m, depth: 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

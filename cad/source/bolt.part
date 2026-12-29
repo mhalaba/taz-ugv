@@ -1,0 +1,15 @@
+partdown 3
+part "Hex bolt" {
+  material "Steel 8.8" (density: 7850 kg/m3)
+  color "#d5d9d8"
+  bought
+  designation "ISO 4017 {d:mm} x {length:mm} 8.8 zinc plated"
+  param d = 12 mm in 6..16 mm "Thread M"
+  param length = 40 mm in 6..90 mm "Length"
+  // The head sits above z 0 and the shank runs down.
+  sketch hp on xy { h = ngon(6, across: d * 1.5) }
+  head = extrude(hp, d * 0.65)
+  sketch sp on xy { c = circle(d: d) }
+  shank = extrude(sp, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

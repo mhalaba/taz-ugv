@@ -1,0 +1,13 @@
+partdown 3
+part "Cargo deck" {
+  material "Aluminium 5754" (density: 2670 kg/m3)
+  color "#a9afac"
+  made by laser
+  or made by waterjet
+  param deck_t = 4 mm in 3..6 mm "Deck thickness"
+  sketch plan on xy(520 mm) { deck = rect(612 mm, 1618 mm, center: [0, 31 mm], corner: 4 mm) }
+  deck = extrude(plan, deck_t)
+  screws = hole(deck.top, at: [[-255 mm, -688 mm], [0 mm, -688 mm], [255 mm, -688 mm], [-255 mm, -550 mm], [0 mm, -550 mm], [255 mm, -550 mm], [-255 mm, -412 mm], [0 mm, -412 mm], [255 mm, -412 mm], [-255 mm, -315 mm], [0 mm, -315 mm], [255 mm, -315 mm], [-255 mm, -70 mm], [0 mm, -70 mm], [255 mm, -70 mm], [-255 mm, 175 mm], [0 mm, 175 mm], [255 mm, 175 mm], [-255 mm, 420 mm], [0 mm, 420 mm], [255 mm, 420 mm], [-255 mm, 610 mm], [0 mm, 610 mm], [255 mm, 610 mm], [-255 mm, 820 mm], [0 mm, 820 mm], [255 mm, 820 mm]], d: 6.6 mm, countersink_d: 13 mm)
+  frame screw_seats = axis(screws, at: deck.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

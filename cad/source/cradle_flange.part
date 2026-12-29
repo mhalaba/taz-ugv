@@ -1,0 +1,12 @@
+partdown 3
+part "Cradle foot" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#454c4f"
+  made by laser then weld then coat
+  or made by waterjet then weld then coat
+  param flip: count = 1 in -1..1 "Side of the post"
+  // Welded on top of each cradle post; one M12 bolt goes through.
+  sketch plan on xy { f = polygon([[-51 mm, 10 mm * flip], [-51 mm, 40 mm * flip], [19 mm, 40 mm * flip], [19 mm, -18 mm * flip], [-29 mm, -18 mm * flip], [-29 mm, 10 mm * flip]]) - circle(d: 13 mm) }
+  plate = extrude(plan, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

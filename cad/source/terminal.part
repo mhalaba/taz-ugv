@@ -1,0 +1,20 @@
+partdown 3
+part "Starlink terminal" {
+  material "Housing" (density: 370 kg/m3)
+  color "#eef0ee"
+  bought
+  designation "Starlink Mini, Standard or Performance"
+  param terminal: count = 0 in 0..2 "Starlink: 0 Mini, 1 Standard, 2 Performance"
+  let size_x = [298.5 mm, 383 mm, 396 mm][terminal]
+  let size_y = [259 mm, 594 mm, 609 mm][terminal]
+  let size_z = [38.5 mm, 39.7 mm, 40 mm][terminal]
+  let back = [0 mm, 180 mm, 180 mm][terminal]
+  mass [1.1 kg, 2.9 kg, 5.2 kg][terminal]
+  // rough: outer size only, from the maker's sheets; the back is plain.
+  sketch plan on xy(6 mm) { p = rect(size_x, size_y, corner: 22 mm) }
+  panel = extrude(plan, size_z - 6 mm)
+  soft = fillet(edges(panel.top), 4 mm)
+  sketch foot_plan on xy { f = rect(size_x - 60 mm, size_y - 60 mm, corner: 12 mm) }
+  foot = extrude(foot_plan, 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

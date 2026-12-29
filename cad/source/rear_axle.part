@@ -1,0 +1,32 @@
+partdown 3
+part "Fixed rear axle" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#454c4f"
+  made by saw then weld then coat
+  or made by laser then weld then coat, material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  param beam_t = 8 mm in 5..10 mm "Beam wall"
+  sketch beam_plan on yz(-404 mm) { tube = rect(80 mm, 80 mm) - rect(80 mm - 2 * beam_t, 80 mm - 2 * beam_t) }
+  beam_tube = extrude(beam_plan, 808 mm)
+  // Risers lift the frame clear of the wheels' travel.
+  sketch riser_plan on xy(40 mm) { pair = repeat(rect(80 mm, 80 mm) - rect(80 mm - 2 * beam_t, 80 mm - 2 * beam_t), at: [[-295 mm, 0], [295 mm, 0]]) }
+  risers = extrude(riser_plan, 92 mm)
+  sketch flange_plan on xy(132 mm) { plate = repeat(rect(110 mm, 170 mm, corner: 8 mm), at: [[-295 mm, 0], [295 mm, 0]]) - repeat(circle(d: 13 mm), at: mirrored([[320 mm, 60 mm], [265 mm, 60 mm]], across: both)) }
+  flanges = extrude(flange_plan, 8 mm)
+  sketch gusset_plan on xz(-4 mm) { a = polygon([[255 mm, 40 mm], [255 mm, 132 mm], [175 mm, 40 mm]])
+    b = polygon([[-255 mm, 40 mm], [-255 mm, 132 mm], [-175 mm, 40 mm]]) }
+  gussets = extrude(gusset_plan, 8 mm)
+  sketch plate_plan on yz(404 mm) { plate = rect(140 mm, 140 mm, corner: 12 mm) - repeat(circle(d: 13 mm), at: grid(center: [0, 0], count: [2, 2], step: [104 mm, 104 mm])) }
+  plate_right = extrude(plate_plan, 10 mm)
+  sketch plate_plan_l on yz(-414 mm) { plate = rect(140 mm, 140 mm, corner: 12 mm) - repeat(circle(d: 13 mm), at: grid(center: [0, 0], count: [2, 2], step: [104 mm, 104 mm])) }
+  plate_left = extrude(plate_plan_l, 10 mm)
+  // Wheel cables go through the plate and the beam, away from the tyre.
+  sketch cable_plan on yz(415 mm) { c = circle(d: 30 mm) }
+  cable_right = cut(cable_plan, depth: 14 mm)
+  sketch cable_plan_l on yz(-401 mm) { c = circle(d: 30 mm) }
+  cable_left = cut(cable_plan_l, depth: 14 mm)
+  sketch exit_plan on xz(41 mm) { c = repeat(circle(d: 28 mm), at: [[-200 mm, 0], [200 mm, 0]]) }
+  cable_exits = cut(exit_plan, depth: 12 mm)
+  frame o = place(origin: [0, -550 mm, -320 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub_right = place(origin: [414 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame hub_left = place(origin: [-414 mm, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+}

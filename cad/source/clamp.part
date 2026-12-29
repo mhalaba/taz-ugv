@@ -1,0 +1,15 @@
+partdown 3
+part "Terminal clamp" {
+  material "304 stainless"
+  color "#c3c8c6"
+  made by laser then bend
+  or made by print(process: "SLS"), material "PA12"
+  param terminal: count = 0 in 0..2 "Starlink: 0 Mini, 1 Standard, 2 Performance"
+  let h = [38.5 mm, 39.7 mm, 40 mm][terminal]
+  // The lip reaches 9 mm over the rim, so the panel is held from above.
+  sketch profile on xz(-20 mm) { z = polygon([[12 mm, 0], [12 mm, 3 mm], [-11.5 mm, 3 mm], [-11.5 mm, h + 3 mm], [-24 mm, h + 3 mm], [-24 mm, h + 0.2 mm], [-14.5 mm, h + 0.2 mm], [-14.5 mm, 0]]) }
+  strip = extrude(profile, 40 mm)
+  bolt_hole = hole(strip.near([5 mm, 0, 3 mm]), at: [0, 0], d: 6.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Shaft collar" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#9aa1a3"
+  bought
+  designation "Two-piece clamping shaft collar 35 mm"
+  sketch p on xz(-157 mm) { c = circle(d: 56 mm) - circle(d: 35 mm) }
+  ring = extrude(p, 15 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

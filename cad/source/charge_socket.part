@@ -1,0 +1,15 @@
+partdown 3
+part "Charging socket" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#4d5a55"
+  mass 400 g
+  bought
+  designation "DC charging socket 60 V with IP67 cap, fuse and drive-lock contact"
+  sketch p on yz(340 mm) { b = rect(76 mm, 76 mm, center: [-20 mm, 680 mm], corner: 8 mm) }
+  box = extrude(p, 32 mm)
+  sketch k on yz(372 mm) { c = circle(d: 58 mm, center: [-20 mm, 680 mm]) }
+  cap = extrude(k, 10 mm)
+  color cap.sides "#e2691e"
+  color cap.end "#e2691e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

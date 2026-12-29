@@ -1,0 +1,16 @@
+partdown 3
+part "Motor controller box" {
+  material "6061-T6"
+  color "#b9bfbc"
+  mass 9 kg
+  bought
+  designation "Aluminium box IP68 442 x 200 x 125 mm with 4 motor controllers, flood sensor, cable glands and its own breather"
+  // rough: outline of an enclosure with four motor controllers.
+  sketch plan on xy(304 mm) { b = rect(442 mm, 200 mm, center: [0, 366 mm], corner: 8 mm) }
+  case = extrude(plan, 118 mm)
+  sketch lid_plan on xy(422 mm) { b = rect(442 mm, 200 mm, center: [0, 366 mm], corner: 8 mm) }
+  lid = extrude(lid_plan, 7 mm)
+  sketch fins on xz(-466 mm) { f = repeat(rect(4 mm, 70 mm), at: row(from: [-190 mm, 370 mm], to: [190 mm, 370 mm], count: 20)) }
+  cooling = extrude(fins, 20 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

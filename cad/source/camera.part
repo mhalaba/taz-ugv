@@ -1,0 +1,19 @@
+partdown 3
+part "Driving camera" {
+  material "6061-T6"
+  color "#e2691e"
+  mass 350 g
+  bought
+  designation "Wide-angle camera 120 degrees, IP67, 12-48 V"
+  // Local origin is the middle of the back; it looks toward -Y.
+  sketch p on xz { b = rect(64 mm, 56 mm, corner: 9 mm) }
+  body = extrude(p, 44 mm)
+  sketch l on xz(44 mm) { c = circle(d: 46 mm) }
+  bezel = extrude(l, 9 mm)
+  sketch g on xz(53 mm) { c = circle(d: 34 mm) }
+  glass = cut(g, depth: 5 mm)
+  // An orange case makes the camera easy to find.
+  color bezel.end "#22282a"
+  color glass.floor "#10222b"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Main battery disconnect" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#f0c419"
+  mass 500 g
+  bought
+  designation "Main disconnect DC 60 V 300 A, padlockable, IP67"
+  sketch p on yz(-340 mm) { b = rect(80 mm, 80 mm, center: [-20 mm, 680 mm], corner: 8 mm) }
+  box = extrude(p, 34 mm, down: true)
+  sketch k on box.left { c = circle(d: 52 mm, center: [-20 mm, 680 mm]) }
+  dial = extrude(k, 8 mm)
+  sketch g on dial.left { c = rect(16 mm, 50 mm, center: [-20 mm, 680 mm], corner: 4 mm) }
+  grip = extrude(g, 14 mm)
+  color dial.sides "#c4281c"
+  color dial.end "#c4281c"
+  color grip.sides "#c4281c"
+  color grip.end "#c4281c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Navigation and communications module" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#4d5a55"
+  made by print(process: "FDM")
+  or made by machine, material "6061-T6"
+  mass 2.2 kg
+  // rough: a closed case for the GNSS receiver, IMU, LTE modem and radio.
+  sketch plan on xy(-82 mm) { b = rect(260 mm, 96 mm, corner: 10 mm) }
+  case = extrude(plan, 78 mm)
+  sketch lid on xy(-4 mm) { b = rect(268 mm, 40 mm, corner: 6 mm) }
+  rail = extrude(lid, 4 mm)
+  // Cooling ribs double as grip when the module is pulled.
+  sketch rib_plan on case.front { r = repeat(rect(5 mm, 56 mm, corner: 2 mm), at: row(from: [40 mm, -43 mm], to: [112 mm, -43 mm], count: 7)) }
+  ribs = extrude(rib_plan, 4 mm)
+  sketch label on case.front { t = text("NAV", height: 22 mm, font: bold, at: [-55 mm, -54 mm], align: center) }
+  lettering = cut(label, depth: 0.8 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

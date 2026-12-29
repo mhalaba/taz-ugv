@@ -1,0 +1,13 @@
+partdown 3
+part "Inner side board" {
+  material "Aluminium 5754" (density: 2670 kg/m3)
+  color "#c9c4b3"
+  made by laser then coat
+  or made by waterjet then coat
+  param half: count = 0 in 0..1 "Side"
+  let x0 = [308 mm, -310 mm][half]
+  // Hand slots let a strap or a glove through.
+  sketch plan on yz(x0) { p = rect(1584 mm, 230 mm, center: [16 mm, 643 mm], corner: 6 mm) - repeat(slot(from: [-55 mm, 0], to: [55 mm, 0], width: 34 mm), at: [[-610 mm, 700 mm], [-235 mm, 700 mm], [195 mm, 700 mm], [615 mm, 700 mm]]) }
+  board = extrude(plan, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "LED work lamp" {
+  material "6061-T6"
+  color "#3a3d3e"
+  mass 500 g
+  bought
+  designation "LED work lamp 90 mm, 12-48 V, IP67"
+  param half: count = 0 in 0..1 "Side"
+  let cx = [225 mm, -225 mm][half]
+  sketch p on xz(817 mm) { b = circle(d: 92 mm, center: [cx, 640 mm]) }
+  body = extrude(p, 44 mm)
+  rim = chamfer(edges(body.start), 8 mm)
+  sketch g on xz(861 mm) { b = circle(d: 80 mm, center: [cx, 640 mm]) }
+  glass = cut(g, depth: 3 mm)
+  color glass.floor "#f3efd2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

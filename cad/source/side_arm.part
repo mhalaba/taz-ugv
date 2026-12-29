@@ -1,0 +1,15 @@
+partdown 3
+part "Side sensor arm" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#454c4f"
+  made by saw then weld then coat
+  // Carries the side sensor out between the wheels, inside their outer faces.
+  sketch f on yz(340 mm) { p = rect(100 mm, 56 mm, center: [100 mm, 490 mm], corner: 6 mm) - repeat(circle(d: 9 mm), at: [[62 mm, 476 mm], [138 mm, 476 mm], [62 mm, 504 mm], [138 mm, 504 mm]]) }
+  flange = extrude(f, 6 mm)
+  sketch t on yz(346 mm) { p = rect(30 mm, 30 mm, center: [100 mm, 490 mm]) - rect(24 mm, 24 mm, center: [100 mm, 490 mm]) }
+  arm = extrude(t, 300 mm)
+  sketch e on yz(646 mm) { p = rect(100 mm, 58 mm, center: [100 mm, 490 mm], corner: 6 mm) }
+  end_plate = extrude(e, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor = place(origin: [650 mm, 100 mm, 490 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Sealed battery box" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#2f5d62"
+  made by laser then bend then weld then coat
+  or made by laser then bend then weld, material "304 stainless"
+  let rim_bolts = [[-237 mm, -300 mm], [-237 mm, -206 mm], [-237 mm, -111 mm], [-237 mm, -17 mm], [-237 mm, 78 mm], [-237 mm, 172 mm], [237 mm, -300 mm], [237 mm, -206 mm], [237 mm, -111 mm], [237 mm, -17 mm], [237 mm, 78 mm], [237 mm, 172 mm], [-142 mm, -300 mm], [-47 mm, -300 mm], [47 mm, -300 mm], [142 mm, -300 mm], [-142 mm, 172 mm], [-47 mm, 172 mm], [47 mm, 172 mm], [142 mm, 172 mm]]
+  // One welded tub, so there is no seam below the lid.
+  sketch out_plan on xy(304 mm) { b = rect(454 mm, 452 mm, center: [0, -64 mm], corner: 8 mm) }
+  tub = extrude(out_plan, 139 mm)
+  sketch rim_plan on xy(440 mm) { b = rect(494 mm, 492 mm, center: [0, -64 mm], corner: 10 mm) }
+  rim = extrude(rim_plan, 3 mm)
+  sketch in_plan on xy(443 mm) { b = rect(448 mm, 446 mm, center: [0, -64 mm], corner: 5 mm) }
+  hollow = cut(in_plan, depth: 136 mm)
+  // The stop leaves 40 mm behind the battery for cables.
+  sketch stop_plan on xy(306 mm) { b = rect(400 mm, 4 mm, center: [0, 119 mm]) }
+  stop = extrude(stop_plan, 60 mm)
+  sketch bolt_plan on xy(443 mm) { c = repeat(circle(d: 6.6 mm), at: rim_bolts) }
+  bolt_holes = cut(bolt_plan, depth: 4 mm)
+  // Three cable glands at the back, one for the breather at the front.
+  sketch gland_plan on xz(-155 mm) { c = repeat(circle(d: 24 mm), at: [[-180 mm, 385 mm], [-100 mm, 385 mm], [-20 mm, 385 mm]]) }
+  gland_holes = cut(gland_plan, depth: 10 mm)
+  sketch vent_plan on xz(292 mm) { c = circle(d: 24 mm, center: [-150 mm, 415 mm]) }
+  vent_hole = cut(vent_plan, depth: 8 mm)
+  // The relief valve lets battery gas out toward the ground, not into the electronics.
+  sketch relief_plan on xz(292 mm) { c = circle(d: 40 mm, center: [150 mm, 385 mm]) }
+  relief_hole = cut(relief_plan, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

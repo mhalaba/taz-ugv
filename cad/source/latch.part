@@ -1,0 +1,14 @@
+partdown 3
+part "Tailgate latch" {
+  material "304 stainless"
+  color "#d5d9d8"
+  bought
+  designation "Spring latch bolt 12 mm, 40 mm stroke, lockable"
+  sketch rod_plan on yz { r = circle(d: 12 mm) }
+  rod = extrude(rod_plan, 72 mm)
+  nose = chamfer(edges(rod.end), 1.5 mm)
+  // The knob faces the person at the tail.
+  sketch knob_plan on xz { k = circle(d: 8 mm, center: [5 mm, 0]) }
+  knob = extrude(knob_plan, 40 mm, down: true)
+  frame axis_in = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

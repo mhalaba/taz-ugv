@@ -1,0 +1,11 @@
+partdown 3
+part "Lid gasket" {
+  material "EPDM rubber" (density: 1200 kg/m3)
+  color "#3a3d3e"
+  made by cut
+  or made by waterjet
+  let rim_bolts = [[-237 mm, -300 mm], [-237 mm, -206 mm], [-237 mm, -111 mm], [-237 mm, -17 mm], [-237 mm, 78 mm], [-237 mm, 172 mm], [237 mm, -300 mm], [237 mm, -206 mm], [237 mm, -111 mm], [237 mm, -17 mm], [237 mm, 78 mm], [237 mm, 172 mm], [-142 mm, -300 mm], [-47 mm, -300 mm], [47 mm, -300 mm], [142 mm, -300 mm], [-142 mm, 172 mm], [-47 mm, 172 mm], [47 mm, 172 mm], [142 mm, 172 mm]]
+  sketch plan on xy(443 mm) { b = rect(494 mm, 492 mm, center: [0, -64 mm], corner: 10 mm) - rect(448 mm, 446 mm, center: [0, -64 mm], corner: 5 mm) - repeat(circle(d: 6.6 mm), at: rim_bolts) }
+  seal = extrude(plan, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

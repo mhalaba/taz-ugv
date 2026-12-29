@@ -1,0 +1,19 @@
+partdown 3
+part "Emergency stop" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#f0c419"
+  mass 350 g
+  bought
+  designation "Emergency stop IP67 with housing, NC contacts, 40 mm mushroom head"
+  sketch p on xy { b = rect(68 mm, 68 mm, corner: 8 mm) }
+  box = extrude(p, 32 mm)
+  sketch n on box.top { c = circle(d: 24 mm) }
+  neck = extrude(n, 8 mm)
+  sketch m on neck.top { c = circle(d: 40 mm) }
+  button = extrude(m, 14 mm)
+  soft = fillet(edges(button.end), 5 mm)
+  color button.sides "#c4281c"
+  color button.end "#c4281c"
+  color soft "#c4281c"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

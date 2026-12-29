@@ -1,0 +1,12 @@
+partdown 3
+part "Flanged plain bushing" {
+  material "Bronze CuSn12" (density: 8800 kg/m3)
+  color "#b08d4a"
+  made by turn
+  or made by print, material "PA12"
+  sketch p on xy(-50 mm) { c = circle(d: 40 mm) - circle(d: 35.3 mm) }
+  sleeve = extrude(p, 50 mm)
+  sketch f on xy { c = circle(d: 60 mm) - circle(d: 35.3 mm) }
+  flange_ring = extrude(f, 3.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Sensing foam of the bumper" {
+  material "PU foam with sensor" (density: 200 kg/m3)
+  color "#e2b21e"
+  bought
+  designation "Foam safety bumper with pressure sensor, 1450 x 90 x 60 mm, IP67"
+  // Deep foam gives way while the brakes act.
+  sketch p on yz(-725 mm) { b = path([-995 mm, 375 mm], line([-995 mm, 465 mm]), line([-1030 mm, 465 mm]), arc([-1030 mm, 375 mm], through: [-1055 mm, 420 mm])) }
+  strip = extrude(p, 1450 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

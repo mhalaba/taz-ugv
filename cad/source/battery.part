@@ -1,0 +1,14 @@
+partdown 3
+part "LiFePO4 battery 51.2 V 100 Ah" {
+  material "LiFePO4" (density: 1700 kg/m3)
+  color "#8fa3a0"
+  mass 44 kg
+  bought
+  designation "LiFePO4 traction battery 51.2 V 100 Ah with BMS, max 442 x 400 x 133 mm, vibration rated"
+  // rough: the largest battery that fits the sealed box; check the one you buy.
+  sketch plan on xy(307 mm) { b = rect(442 mm, 400 mm, center: [0, -84 mm], corner: 5 mm) }
+  case = extrude(plan, 133 mm)
+  sketch lid on xz(284 mm) { l = rect(400 mm, 100 mm, center: [0, 373 mm], corner: 6 mm) }
+  face = extrude(lid, 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Person presence sensor" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#e2b21e"
+  mass 300 g
+  bought
+  designation "Safety radar IP67, field 110 x 30 degrees, range min 4 m, SIL 2, with slow and stop outputs"
+  // Local origin is the middle of the back; it looks along +Z.
+  sketch p on xy { b = rect(100 mm, 58 mm, corner: 8 mm) }
+  body = extrude(p, 34 mm)
+  sketch g on body.end { b = rect(80 mm, 40 mm, corner: 6 mm) }
+  window = cut(g, depth: 2 mm)
+  color window.floor "#22282a"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

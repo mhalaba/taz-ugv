@@ -1,0 +1,15 @@
+partdown 3
+part "Warning beacon with sounder" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#f0901c"
+  mass 300 g
+  bought
+  designation "Amber LED warning beacon with buzzer, 12-48 V, IP67"
+  sketch b on xy { c = circle(d: 64 mm) }
+  base = extrude(b, 14 mm)
+  sketch t on xy(14 mm) { c = circle(d: 54 mm) }
+  dome = extrude(t, 48 mm)
+  soft = fillet(edges(dome.end), 10 mm)
+  color base.sides "#3a3d3e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

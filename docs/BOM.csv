@@ -1,0 +1,107 @@
+group,item,qty,unit,material,process_or_minimum_spec,status,file
+made in the model,Welded chassis,1,pc,Steel S355,"saw, weld, coat",to be made,welded-chassis
+made in the model,Rocking front axle,1,pc,Steel S355,"saw, weld, machine, coat",to be made,rocking-front-axle
+made in the model,Fixed rear axle,1,pc,Steel S355,"saw, weld, coat",to be made,fixed-rear-axle
+made in the model,Rocker pin,1,pc,Steel 42CrMo4,turn,to be made,rocker-pin
+made in the model,Pin retaining washer,1,pc,Steel S355,"laser, coat",to be made,pin-retaining-washer
+made in the model,Flanged plain bushing,2,pc,Bronze CuSn12,turn,to be made,flanged-bushing
+made in the model,Mudguard,4,pc,Steel S355,"laser, bend, weld, coat",to be made,mudguard
+made in the model,Belly cradle,1,pc,Steel S355,"saw, weld, coat",to be made,belly-cradle
+made in the model,Skid plate,1,pc,Steel S355,"laser, bend, weld, coat",to be made,skid-plate
+made in the model,Sealed battery box,1,pc,Steel S355,"laser, bend, weld, coat",to be made,battery-box
+made in the model,Lid gasket,1,pc,EPDM rubber,cut,to be made,battery-lid-gasket
+made in the model,Battery box lid,1,pc,Aluminium 5754,laser,to be made,battery-box-lid
+made in the model,Cargo deck,1,pc,Aluminium 5754,laser,to be made,cargo-deck
+made in the model,Headboard,1,pc,Aluminium 5754,"laser, coat",to be made,headboard
+made in the model,Inner side board,2,pc,Aluminium 5754,"laser, coat",to be made,"side-board-left, side-board-right"
+made in the model,Clamping pad (6 mm),1,pc,Rubber,cut,to be made,clamping-pad-6mm
+made in the model,Clamping pad (10 mm),1,pc,Rubber,cut,to be made,clamping-pad-10mm
+made in the model,Sensing bumper beam,2,pc,Steel S355,"saw, weld, coat",to be made,sensing-bumper-beam
+made in the model,Breather pipe,2,pc,304 stainless,"bend, weld",to be made,"breather-battery, breather-controllers"
+made in the model,Sensor bracket below the bumper,4,pc,Steel S355,"laser, bend, coat",to be made,sensor-bracket
+made in the model,Side sensor arm,2,pc,Steel S355,"saw, weld, coat",to be made,side-sensor-arm
+made in the model,Rear camera bracket,1,pc,PETG,"print(walls: 4, infill: 40)",to be made,rear-camera-bracket
+made in the model,Drop-down tailgate,1,pc,Steel S355,"saw, weld, coat",to be made,drop-down-tailgate
+made in the model,Telescopic hoop,1,pc,Steel S355,"saw, weld, coat",to be made,telescopic-hoop
+made in the model,Tilting head,1,pc,Steel S355,"saw, weld, coat",to be made,tilting-head
+made in the model,Starlink quick-change plate,1,pc,Aluminium 5754,"laser, bend",to be made,plate-mini / -standard / -performance
+made in the model,Terminal clamp,4,pc,304 stainless,"laser, bend",to be made,clamp-mini / -standard / -performance
+made in the model,Navigation and communications module,1,pc,ASA,"print(process: ""FDM"")",to be made,navigation-module-housing
+made in the model,Cradle foot,6,pc,Steel S355,"laser, weld, coat",to be made,"cradle-foot-a, cradle-foot-b"
+"bought, in the model",Hex bolt ISO 4017 12 x 25 8.8 zinc plated,1,pc,Steel 8.8,ISO 4017 12 x 25 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",Shaft collar,1,pc,Steel S355,Two-piece clamping shaft collar 35 mm,standard item,cad/source/pin_collar.part
+"bought, in the model",Motor stator with brake,4,pc,Steel S355,"In-wheel motor axle with 48 V spring brake min 500 Nm and speed sensor, flange 4x M12, cable through the flange centre, IP68",size to be confirmed,cad/source/stator.part
+"bought, in the model",Rim with 48 V motor,4,pc,6061-T6,"14 inch wheel with 48 V gear motor, min 650 Nm peak and 250 Nm continuous, IP68",size to be confirmed,cad/source/hub.part
+"bought, in the model",Mud tyre 30x10-14,4,pc,Rubber,"ATV/UTV tyre 30x10-14, mud tread, lugs min 35 mm",size to be confirmed,cad/source/tyre.part
+"bought, in the model",LiFePO4 battery 51.2 V 100 Ah,1,pc,LiFePO4,"LiFePO4 traction battery 51.2 V 100 Ah with BMS, max 442 x 400 x 133 mm, vibration rated",size to be confirmed,cad/source/battery.part
+"bought, in the model",Motor controller box,1,pc,6061-T6,"Aluminium box IP68 442 x 200 x 125 mm with 4 motor controllers, flood sensor, cable glands and its own breather",size to be confirmed,cad/source/ebox.part
+"bought, in the model",Charging socket,1,pc,Polycarbonate,"DC charging socket 60 V with IP67 cap, fuse and drive-lock contact",standard item,cad/source/charge_socket.part
+"bought, in the model",Main fuse,1,pc,Ceramic,"Class T fuse for LiFePO4, current set by the electrician, min 60 V DC, breaking capacity min 20 kA, with holder max 120 x 34 x 60 mm",size to be confirmed,cad/source/main_fuse.part
+"bought, in the model",Contactor box,1,pc,6061-T6,Aluminium box IP68 190 x 110 x 90 mm for two 48 V contactors and a precharge resistor,size to be confirmed,cad/source/contactor_box.part
+"bought, in the model",LED work lamp,2,pc,6061-T6,"LED work lamp 90 mm, 12-48 V, IP67",standard item,cad/source/lamp.part
+"bought, in the model",Rear lamp,2,pc,Polycarbonate,"LED combination lamp 12-48 V, 90 x 40 mm",standard item,cad/source/rear_lamp.part
+"bought, in the model",Sensing foam of the bumper,2,pc,PU foam with sensor,"Foam safety bumper with pressure sensor, 1450 x 90 x 60 mm, IP67",size to be confirmed,cad/source/bumper_foam.part
+"bought, in the model",Hex bolt ISO 4017 6 x 16 8.8 zinc plated,20,pc,Steel 8.8,ISO 4017 6 x 16 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",Lock nut ISO 7040 6,20,pc,Steel 8,ISO 7040 6,standard item,cad/source/nut.part
+"bought, in the model",Battery box relief valve,1,pc,304 stainless,"Pressure relief valve for battery enclosures M40, IP68, opens at 10-20 kPa, with downward deflector",size to be confirmed,cad/source/relief_valve.part
+"bought, in the model",Person presence sensor,6,pc,Polycarbonate,"Safety radar IP67, field 110 x 30 degrees, range min 4 m, SIL 2, with slow and stop outputs",size to be confirmed,cad/source/radar.part
+"bought, in the model",Warning beacon with sounder,1,pc,Polycarbonate,"Amber LED warning beacon with buzzer, 12-48 V, IP67",standard item,cad/source/beacon.part
+"bought, in the model",Main battery disconnect,1,pc,Polycarbonate,"Main disconnect DC 60 V 300 A, padlockable, IP67",standard item,cad/source/disconnect.part
+"bought, in the model",Driving camera,2,pc,6061-T6,"Wide-angle camera 120 degrees, IP67, 12-48 V",standard item,cad/source/camera.part
+"bought, in the model",Tailgate latch,2,pc,304 stainless,"Spring latch bolt 12 mm, 40 mm stroke, lockable",standard item,cad/source/latch.part
+"bought, in the model",Starlink terminal,1,pc,Housing,"Starlink Mini, Standard or Performance",standard item,cad/source/terminal.part
+"bought, in the model",Hex bolt ISO 4017 6 x 6 8.8 zinc plated,4,pc,Steel 8.8,ISO 4017 6 x 6 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",GNSS antenna,2,pc,Housing,"Multi-band GNSS antenna L1/L2/L5, 5/8 inch thread",standard item,cad/source/gnss.part
+"bought, in the model",LTE or radio whip antenna,2,pc,Fibreglass,"Flexible whip antenna, N connector, about 300 mm, with a 34 mm ball tip",standard item,cad/source/whip.part
+"bought, in the model",Hex bolt ISO 4017 12 x 40 8.8 zinc plated,30,pc,Steel 8.8,ISO 4017 12 x 40 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",Cable gland M25,4,pc,Nickel-plated brass,Cable gland M25 IP68 with nut,standard item,cad/source/gland.part
+"bought, in the model",Hex bolt ISO 4017 10 x 35 8.8 zinc plated,16,pc,Steel 8.8,ISO 4017 10 x 35 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",Hex bolt ISO 4017 8 x 30 8.8 zinc plated,8,pc,Steel 8.8,ISO 4017 8 x 30 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",Rubber bump stop,2,pc,Rubber,Rubber bump stop 50 x 48 M10,standard item,cad/source/bump_stop.part
+"bought, in the model",Hex bolt ISO 4017 10 x 55 8.8 zinc plated,2,pc,Steel 8.8,ISO 4017 10 x 55 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, in the model",Lock nut ISO 7040 10,2,pc,Steel 8,ISO 7040 10,standard item,cad/source/nut.part
+"bought, in the model",Hinge pin 8x100,2,pc,304 stainless,ISO 2341 8 x 100 with split pin,standard item,cad/source/hinge_pin.part
+"bought, in the model",Emergency stop,6,pc,Polycarbonate,"Emergency stop IP67 with housing, NC contacts, 40 mm mushroom head",standard item,cad/source/estop.part
+"bought, in the model",Countersunk screw M6x16,27,pc,304 stainless,ISO 10642 M6 x 16 A2,standard item,cad/source/deck_screw.part
+"bought, in the model",Lock nut ISO 7040 12,16,pc,Steel 8,ISO 7040 12,standard item,cad/source/nut.part
+"bought, in the model",Star knob M8,4,pc,PA12,Star knob M8 x 10,standard item,cad/source/knob.part
+"bought, in the model",Hex bolt ISO 4017 8 x 25 8.8 zinc plated,2,pc,Steel 8.8,ISO 4017 8 x 25 8.8 zinc plated,standard item,cad/source/bolt.part
+"bought, not in the model",Tee with valve and pressure gauge 0-10 kPa,2,pc,,Leak test through each breather hose without opening the boxes,choose and confirm,
+"bought, not in the model","Safety relay with manual reset, two monitored 48 V contactors, precharge resistor",1,set,,Rated by the electrician for the four motors; contactors fit the contactor box,choose and confirm,
+"bought, not in the model",Wireless emergency stop with transmitter,1,set,,"Independent of Starlink, LTE and the control radio",choose and confirm,
+"bought, not in the model",Remote control with hold-to-run enable button,1,pc,,Held while driving faster than 0.3 m/s,choose and confirm,
+"bought, not in the model","Dual-antenna GNSS receiver, IMU, on-board computer, LTE modem, radio",1,set,,Must fit the 260 x 96 x 78 mm module,choose and confirm,
+"bought, not in the model",Flood sensors (2) and water level sensor (1),3,pc,,"Flood sensors in both boxes; level sensor on the cradle, 600 mm above ground",choose and confirm,
+"bought, not in the model",LiFePO4 charger 51.2 V,1,pc,,BMS must block charging below 0 C,choose and confirm,
+"bought, not in the model","Cables, conduit, ties, clamps, 28 and 30 mm rubber grommets, IP68 glands for the boxes",1,set,,,choose and confirm,
+"bought, not in the model",Spring or wedge lock washers M12,30,pc,,"Axles, cradle and wheel flanges",choose and confirm,
+"bought, not in the model",Lock nut M8,2,pc,,Hinge of the tilting head,choose and confirm,
+"bought, not in the model",Screws M6 x 25 A2 with lock nuts,32,pc,,"Lamps, front camera, stops, socket, disconnect, breathers, beacon; fit length to the bought parts",choose and confirm,
+"bought, not in the model",Rivet nuts M6 with M6 x 20 screws,20,pc,,"Contactor box, disconnect, socket, sensor brackets",choose and confirm,
+"bought, not in the model",U-bolt M6 for 30 x 30 tube,2,pc,,Navigation module,choose and confirm,
+"bought, not in the model","Blind rivets 4.8 x 12 mm, stainless",80,pc,,Side boards and headboard,choose and confirm,
+"bought, not in the model",Self-drilling screws M5 x 20 A2,8,pc,,"Rear camera bracket (2 used, rest spare)",choose and confirm,
+"bought, not in the model","Steel lanyard 3 mm, 200 mm, with two snap hooks",1,pc,,Holds the Starlink plate if the knobs come loose,choose and confirm,
+"bought, not in the model",Warning labels,1,set,,"Max slope 20 degrees, water depth, no riding on the deck, 3 m clear zone, crush point at the axle",choose and confirm,
+"bought, not in the model","MS sealant, gasket grease, threadlocker (medium), grease",1,set,,,choose and confirm,
+"bought, not in the model",Epoxy primer and paint,1,set,,,choose and confirm,
+raw material,"S355 tube 60 x 40 x 3, 6 m",2,pc,,See the cut list,,docs/cut-list.md
+raw material,S355 tube 80 x 40 x 4,1,pc,,2 m is enough,,docs/cut-list.md
+raw material,S355 tube 40 x 40 x 4,1,pc,,1 m is enough,,docs/cut-list.md
+raw material,"S355 tube 40 x 40 x 3, 6 m",1,pc,,,,docs/cut-list.md
+raw material,"S355 tube 30 x 30 x 3, 6 m",2,pc,,,,docs/cut-list.md
+raw material,S355 tube 30 x 30 x 2,1,pc,,2 m is enough,,docs/cut-list.md
+raw material,"S355 tube 40 x 20 x 3, 6 m",1,pc,,,,docs/cut-list.md
+raw material,S355 tube 30 x 20 x 3,1,pc,,2 m is enough,,docs/cut-list.md
+raw material,S355 tube 80 x 80 x 8,1,pc,,2 m is enough,,docs/cut-list.md
+raw material,Laser-cut S355 plate set,1,pc,,"16 mm: tow eyes. 10 mm: wheel flanges. 8 mm: pin hangers, lashing tabs, rear axle flanges, head lugs, mudguard arms, sensing bumper flanges. 6 mm: gussets, front axle sides, hoop stiffeners and antenna lugs, tilting head, mudguard feet, bumper brackets, sensor arm flanges. 4 mm: bumper caps, arm end plates, cradle stops. 3 mm: battery box. 1.5 mm: tailgate skin, mudguards. Sizes from the STEP files",,docs/cut-list.md
+raw material,"S355 thick-wall tube 65 x 40 mm, 260 mm",1,pc,,Front axle hub; bore left undersize and reamed after welding,,docs/cut-list.md
+raw material,"S355 round bar 24 mm, 1.7 m",1,pc,,"16 bushes 59 mm (14 with M12, 2 with M10) and 16 bushes 22 x 39 mm with M10",,docs/cut-list.md
+raw material,"S355 round bar 20 mm, 0.7 m",1,pc,,"GNSS poles, tailgate hinges and 8 bushes 18 x 39 mm with M8",,docs/cut-list.md
+raw material,"42CrMo4 round bar 60 mm, 320 mm",1,pc,,Rocker pin,,docs/cut-list.md
+raw material,"CuSn12 sleeve 65 x 32 mm, 130 mm",1,pc,,Both bushings,,docs/cut-list.md
+raw material,"EPDM sheet 3 mm, 500 x 500 mm",1,pc,,"Lid gasket, one piece without a joint",,docs/cut-list.md
+raw material,"Rubber strips 320 x 38 mm, 6 mm and 10 mm",2,pc,,Clamping pads,,docs/cut-list.md
+raw material,"304 stainless tube 22 x 1.5 mm, 1.6 m",1,pc,,Two breather pipes,,docs/cut-list.md
+raw material,ASA filament,1,pc,,Navigation module housing,,docs/cut-list.md
+raw material,PETG filament,1,pc,,Rear camera bracket,,docs/cut-list.md

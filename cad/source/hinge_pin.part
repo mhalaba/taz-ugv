@@ -1,0 +1,12 @@
+partdown 3
+part "Hinge pin 8x100" {
+  material "304 stainless"
+  color "#d5d9d8"
+  bought
+  designation "ISO 2341 8 x 100 with split pin"
+  sketch p on yz(-48 mm) { r = circle(d: 8 mm) }
+  rod = extrude(p, 96 mm)
+  sketch h on yz(-52 mm) { r = circle(d: 14 mm) }
+  head = extrude(h, 4 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "LTE or radio whip antenna" {
+  material "Fibreglass" (density: 1800 kg/m3)
+  color "#3a3d3e"
+  bought
+  designation "Flexible whip antenna, N connector, about 300 mm, with a 34 mm ball tip"
+  sketch s on xz { p = polygon([[0, -18 mm], [7.5 mm, -18 mm], [7.5 mm, 0], [13 mm, 0], [13 mm, 14 mm], [8 mm, 40 mm], [6 mm, 300 mm], [0, 304 mm]]) }
+  whip = revolve(s, axis: y)
+  // A ball end keeps the tip out of an eye.
+  sketch tip on xz { b = circle(d: 34 mm, center: [0, 300 mm]) & rect(20 mm, 40 mm, center: [10 mm, 300 mm]) }
+  ball = revolve(tip, axis: y)
+  color ball "#e2691e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

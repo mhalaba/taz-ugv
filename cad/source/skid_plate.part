@@ -1,0 +1,11 @@
+partdown 3
+part "Skid plate" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#454c4f"
+  made by laser then bend then weld then coat
+  param skid = 4 mm in 3..8 mm "Skid plate thickness"
+  // Turned-up ends let the belly ride over rocks and logs.
+  sketch pan_plan on yz(-260 mm) { pan = stroke([[-374 mm, 312 mm], [-357 mm, 284 mm - skid / 2], [476 mm, 284 mm - skid / 2], [499 mm, 314 mm]], width: skid) }
+  pan = extrude(pan_plan, 520 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

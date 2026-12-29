@@ -1,0 +1,25 @@
+partdown 3
+part "Drop-down tailgate" {
+  material "Steel S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#e2691e"
+  made by saw then weld then coat
+  // Local origin is the hinge axis.
+  sketch rail_plan on yz(-300 mm) { r = repeat(rect(30 mm, 30 mm) - rect(26 mm, 26 mm), at: [[-26 mm, 19 mm], [-26 mm, 199 mm]]) }
+  rails = extrude(rail_plan, 600 mm)
+  sketch post_plan on xy(34 mm) { p = repeat(rect(30 mm, 30 mm) - rect(26 mm, 26 mm), at: [[-285 mm, -26 mm], [0, -26 mm], [285 mm, -26 mm]]) }
+  posts = extrude(post_plan, 150 mm)
+  sketch skin_plan on xz(41 mm) { skin = rect(596 mm, 206 mm, center: [0, 109 mm], corner: 6 mm) }
+  skin = extrude(skin_plan, 1.5 mm)
+  sketch knuckle_plan on yz(-241 mm) { k = circle(d: 16 mm) + polygon([[-16 mm, 5 mm], [0, 5 mm], [0, 7.5 mm], [-8 mm, 16 mm], [-16 mm, 16 mm]]) - circle(d: 8.2 mm) }
+  knuckle_a = extrude(knuckle_plan, 60 mm)
+  sketch knuckle_plan_b on yz(181 mm) { k = circle(d: 16 mm) + polygon([[-16 mm, 5 mm], [0, 5 mm], [0, 7.5 mm], [-8 mm, 16 mm], [-16 mm, 16 mm]]) - circle(d: 8.2 mm) }
+  knuckle_b = extrude(knuckle_plan_b, 60 mm)
+  // The sliding bolts run through both end posts.
+  sketch latch_plan on yz(-260 mm) { h = circle(d: 13 mm, center: [-26 mm, 160 mm]) }
+  latch_holes_l = cut(latch_plan, depth: 60 mm)
+  sketch latch_plan_r on yz(320 mm) { h = circle(d: 13 mm, center: [-26 mm, 160 mm]) }
+  latch_holes_r = cut(latch_plan_r, depth: 60 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame bolt_right = place(origin: [258 mm, -26 mm, 160 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_left = place(origin: [-258 mm, -26 mm, 160 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}
